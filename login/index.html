@@ -1031,7 +1031,7 @@
 					const authCheckController = new AbortController();
 					const authTimeoutId = setTimeout(() => authCheckController.abort(), 5000);
 
-					const authResponse = await fetch('/admin/config.json?_t=' + Date.now(), {
+					const authResponse = await fetch('/rabbie/config.json?_t=' + Date.now(), {
 						method: 'HEAD',
 						redirect: 'manual',
 						signal: authCheckController.signal,
@@ -1042,7 +1042,7 @@
 					// 200 = Worker 端鉴权通过（cookie 有效），跳转 /admin
 					if (authResponse.ok) {
 						sessionStorage.setItem(REDIRECT_KEY, '1');
-						window.location.replace('/admin');
+						window.location.replace('/rabbie');
 						return;
 					}
 				} catch (_) {
@@ -1217,7 +1217,7 @@
 				// 使用 redirect: 'manual' 拦截 302，直接跳转 /admin。
 				if (response.type === 'opaqueredirect') {
 					// Worker 返回了重定向 = auth cookie 仍然有效，直接进 /admin
-					window.location.replace('/admin');
+					window.location.replace('/rabbie');
 					return;
 				}
 
@@ -1229,7 +1229,7 @@
 						const data = await response.json();
 						if (data.success) {
 							// 登录成功，使用 replace 避免留下 /login 在浏览器历史中
-							window.location.replace('/admin');
+							window.location.replace('/rabbie');
 						}
 					} else {
 						// 返回的是HTML，说明密码错误
